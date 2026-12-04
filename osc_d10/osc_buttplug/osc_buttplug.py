@@ -247,9 +247,9 @@ async def listen_que_loop(q_listen: janus.AsyncQueue[Any], bpclient: ButtplugCli
 
 async def clear_queue(q: janus.AsyncQueue[Any]) -> None:
     """sync/async janus queue doesn't have a clear method, so we're geting all items to clear it manually."""
-    for _ in range(q.qsize()):
+    while q.qsize() > 0:
         await q.get()
-        await q.task_done()
+        q.task_done()
 
 
 async def connected_client(bp_manager: OSCButtplugManager) -> ButtplugClient:
