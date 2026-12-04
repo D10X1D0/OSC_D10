@@ -291,7 +291,7 @@ async def run_client_task(client: ButtplugClient, q_in_l: janus.AsyncQueue[Any])
         await client.stop_scanning()
         await client.disconnect()
     except ButtplugClientConnectorError as e:
-        task2.cancelled()
+        task2.cancel()
         print_buttplug_warning(e.message)
         return
 
@@ -325,6 +325,6 @@ async def run_osc_buttplug(osc_manager: OSCServerManager) -> None:
 
         except Exception as e:
             print_buttplug_warning(f"run_osc_buttplug Exception {e}")
-            break
+            return
     print_buttplug("OSC To Buttplug done")
 
